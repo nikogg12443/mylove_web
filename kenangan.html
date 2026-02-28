@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e8,#ffc2dc,#ffe9f3);
+min-height:100vh;
+padding:25px;
+overflow-x:hidden;
+}
+
+/* ===== LOVE FALL ===== */
+.love{
+position:fixed;
+top:-20px;
+animation:fall linear infinite;
+opacity:.5;
+pointer-events:none;
+}
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+/* ===== CONTAINER ===== */
+.container{
+max-width:950px;
+margin:auto;
+background:rgba(255,255,255,.45);
+backdrop-filter:blur(12px);
+padding:25px;
+border-radius:20px;
+box-shadow:0 8px 30px rgba(255,105,180,.3);
+text-align:center;
+animation:fade .8s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+color:#ff3f8e;
+margin-bottom:15px;
+}
+
+/* ===== SURAT ===== */
+.surat-btn{
+background:#ffe4ef;
+padding:14px;
+border-radius:14px;
+cursor:pointer;
+color:#ff2f85;
+font-weight:bold;
+transition:.3s;
+}
+.surat-btn:hover{
+transform:scale(1.03);
+}
+
+.surat{
+display:none;
+margin-top:12px;
+background:#fff0f6;
+padding:15px;
+border-radius:12px;
+color:#ff2f85;
+line-height:1.7;
+min-height:90px;
+}
+
+/* ===== GALLERY CINEMATIC ===== */
+.gallery{
+column-count:3;
+column-gap:12px;
+margin-top:20px;
+}
+
+.item{
+break-inside:avoid;
+margin-bottom:12px;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 6px 18px rgba(255,105,180,.25);
+opacity:0;
+transform:translateY(30px);
+transition:all .7s ease;
+}
+
+.item.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.item img{
+width:100%;
+display:block;
+cursor:pointer;
+transition:transform 6s ease;
+}
+
+/* slow zoom cinematic */
+.item:hover img{
+transform:scale(1.08);
+}
+
+/* responsive */
+@media(max-width:768px){
+.gallery{column-count:2;}
+}
+@media(max-width:500px){
+.gallery{column-count:1;}
+}
+
+/* ===== POPUP CINEMATIC ===== */
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.78);
+backdrop-filter:blur(6px);
+justify-content:center;
+align-items:center;
+z-index:999;
+animation:fadeIn .3s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.popup img{
+max-width:85%;
+max-height:85%;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+/* ===== KATA ===== */
+.kata{
+margin-top:20px;
+background:#fff0f6;
+padding:15px;
+border-radius:12px;
+color:#ff2f85;
+line-height:1.7;
+}
+
+/* ===== BUTTON ===== */
+button{
+margin-top:20px;
+padding:12px 22px;
+border:none;
+border-radius:12px;
+background:#ff5fa2;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#ff3f8e;
+transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOVE ANIMATION -->
+<script>
+for(let i=0;i<25;i++){
+let l=document.createElement("div");
+l.className="love";
+l.innerHTML="💗";
+l.style.left=Math.random()*100+"vw";
+l.style.animationDuration=(4+Math.random()*6)+"s";
+l.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(l);
+}
+</script>
+
+<!-- AUDIO GLOBAL -->
+<audio id="bgMusic" autoplay loop>
+<source src="taylor swift oh no falling in love again.mp3">
+</audio>
+
+<div class="container">
+
+<h1>💗 US 💗</h1>
+
+<!-- SURAT -->
+<div class="surat-btn" onclick="openSurat()">
+💌 KLIK HERE
+</div>
+
+<div class="surat" id="suratText"></div>
+
+<!-- FOTO CINEMATIC -->
+<div class="gallery">
+
+<div class="item"><img src="us 1.jpg" onclick="openImg(this.src)"></div>
+<div class="item"><img src="us 2.jpg" onclick="openImg(this.src)"></div>
+<div class="item"><img src="us 3.jpg" onclick="openImg(this.src)"></div>
+<div class="item"><img src="us 4.jpg" onclick="openImg(this.src)"></div>
+<div class="item"><img src="us 5.jpg" onclick="openImg(this.src)"></div>
+<div class="item"><img src="us 6.jpg" onclick="openImg(this.src)"></div>
+<div class="item"><img src="us 7.jpg" onclick="openImg(this.src)"></div>"
+
+</div>
+
+<!-- KATA -->
+<div class="kata">
+✨ "ketika dirimu sedih maka datanglah dan jangan sungkan kepadaku." 💗  
+<br><br>
+🌸 "hubungan tidak memerlukan kesempurnaan tapi membutuhkan support dan kesetiaan"
+</div>
+
+<button onclick="window.location.href='https://mylovesopretty.my.canva.site/'">
+✨ klik ini bebee
+</button>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup" onclick="closeImg()">
+<img id="popupImg">
+</div>
+
+<script>
+/* ===== SURAT TYPING ===== */
+let text =
+"terimakasih telah menjadi salah satu bab favorite ku dan terimakasih telah menjadi pasangan ku dan aku berharap akan bersama mu dan melihatmu sampe akhir hayat ku💗";
+let i=0;
+let opened=false;
+
+function openSurat(){
+const box=document.getElementById("suratText");
+
+if(opened){
+box.style.display="none";
+box.innerHTML="";
+i=0;
+opened=false;
+return;
+}
+
+box.style.display="block";
+opened=true;
+typeText();
+}
+
+function typeText(){
+if(i<text.length){
+document.getElementById("suratText").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeText,35);
+}
+}
+
+/* ===== POPUP FOTO ===== */
+function openImg(src){
+document.getElementById("popup").style.display="flex";
+document.getElementById("popupImg").src=src;
+}
+function closeImg(){
+document.getElementById("popup").style.display="none";
+}
+
+/* ===== SCROLL REVEAL ===== */
+const items=document.querySelectorAll(".item");
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+},{threshold:0.2});
+
+items.forEach(item=>observer.observe(item));
+</script>
+
+<!-- MUSIK GLOBAL -->
+<script src="music.js"></script>
+
+</body>
+</html>

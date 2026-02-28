@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special For You</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#ffd6e8,#ffc2dc,#ffe9f3);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+overflow-x:hidden;
+}
+
+/* LOVE SOFT */
+.love{
+position:fixed;
+top:-20px;
+animation:fall linear infinite;
+opacity:.35;
+}
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+/* MAIN CARD */
+.card{
+width:95%;
+max-width:850px;
+background:rgba(255,255,255,.45);
+backdrop-filter:blur(12px);
+border-radius:25px;
+padding:25px;
+text-align:center;
+box-shadow:0 10px 35px rgba(255,105,180,.35);
+animation:fade .8s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+color:#ff3f8e;
+margin-bottom:10px;
+font-size:28px;
+}
+
+/* TYPING TEXT */
+.typing{
+min-height:70px;
+color:#ff2f85;
+font-size:17px;
+font-weight:500;
+line-height:1.7;
+margin-bottom:20px;
+}
+
+/* VIDEO BOX */
+.video-box{
+margin:auto;
+max-width:700px;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 6px 25px rgba(255,105,180,.35);
+}
+
+video{
+width:100%;
+display:block;
+}
+
+/* UCAPAN MANIS */
+.ucapan{
+margin-top:20px;
+background:#fff0f6;
+padding:15px;
+border-radius:14px;
+color:#ff2f85;
+line-height:1.7;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 8px rgba(255,105,180,.2);}
+to{box-shadow:0 0 20px rgba(255,105,180,.45);}
+}
+
+/* BUTTON */
+button{
+margin-top:20px;
+padding:12px 24px;
+border:none;
+border-radius:14px;
+background:#ff5fa2;
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#ff3f8e;
+transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOVE ANIMATION -->
+<script>
+for(let i=0;i<20;i++){
+let l=document.createElement("div");
+l.className="love";
+l.innerHTML="💗";
+l.style.left=Math.random()*100+"vw";
+l.style.animationDuration=(4+Math.random()*6)+"s";
+l.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(l);
+}
+</script>
+
+<!-- AUDIO GLOBAL -->
+<audio id="bgMusic" autoplay loop>
+<source src="sempurna.mp3">
+</audio>
+
+<div class="card">
+
+<h1>💞 Special For You 💞</h1>
+
+<div class="typing" id="typing"></div>
+
+<!-- VIDEO -->
+<div class="video-box">
+<video controls autoplay muted loop>
+<source src="IMG_3011.MOV" type="video/mp4">
+</video>
+</div>
+
+<!-- UCAPAN MANIS -->
+<div class="ucapan">
+✨ "aku ga tau masa depan itu kayak mana tapi aku tau masa depan aku yaitu kamu." 💗
+<br><br>
+🌸 "terimakasih telah menemani aku dari dulu sampai sekarang aku harap kita akan selalu bersama."
+</div>
+
+<button onclick="window.location.href='biodata.html'">
+⬅️ Kembali ke Biodata
+</button>
+
+</div>
+
+<script>
+/* TYPING EFFECT */
+let text =
+"bahkan ketika dunia ku sedang gelap maka kamu hadir membawa sinar untukku 💗";
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(type,45);
+}
+}
+type();
+</script>
+
+<!-- MUSIK TETAP LANJUT -->
+<script src="music.js"></script>
+
+</body>
+</html>
